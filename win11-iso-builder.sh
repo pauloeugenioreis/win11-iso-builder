@@ -81,7 +81,8 @@ done
 ((${#ISOS[@]})) || { usage; exit 1; }
 [[ $PRODUCT_KEY =~ ^[A-Z0-9]{5}(-[A-Z0-9]{5}){4}$ ]] || die "chave do produto ausente ou inválida (-k)"
 [[ -n $LOCAL_USER ]] || die "nome da conta local ausente (-u)"
-[[ $LOCAL_USER =~ ^[^\"/\\\[\]:\;\|=,+*?\<\>@]{1,20}$ ]] || die "nome de conta local inválido: $LOCAL_USER"
+user_re='^[^]["/\:;|=,+*?<>@]{1,20}$'
+[[ $LOCAL_USER =~ $user_re ]] || die "nome de conta local inválido: $LOCAL_USER"
 
 for cmd in udisksctl wimlib-imagex xorriso rsync; do
     command -v "$cmd" > /dev/null || die "comando '$cmd' não encontrado (sudo apt install udisks2 wimtools xorriso rsync)"

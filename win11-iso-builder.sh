@@ -123,7 +123,7 @@ mount_iso() {
 }
 
 build_iso() {
-    local iso=$1 src label outdir name out wim
+    local iso=$1 src label outdir name out wim wim_info
     [[ -f $iso ]] || die "arquivo não encontrado: $iso"
     iso=$(realpath "$iso")
     outdir=${OUTPUT_DIR:-$(dirname "$iso")}
@@ -140,7 +140,10 @@ build_iso() {
     wim="$src/sources/install.wim"
     [[ -f $wim ]] || wim="$src/sources/install.esd"
     [[ -f $wim ]] || die "install.wim/install.esd não encontrado em $iso (ISO já processada?)"
-    wimlib-imagex info "$wim" | grep -qx "Edition ID: *$EDITION" ||
+    # Captura antes de filtrar: com pipefail, o grep -q encerrando cedo
+    # mata o wimlib-imagex com SIGPIPE e o pipe inteiro conta como falha
+    wim_info=$(wimlib-imagex info "$wim")
+    grep -qx "Edition ID: *$EDITION" <<< "$wim_info" ||
         die "a edição '$EDITION' não existe em $(basename "$iso")"
 
     # Trabalha no mesmo disco da saída: o conteúdo ocupa ~9 GB e não cabe em tmpfs

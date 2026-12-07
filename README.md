@@ -27,14 +27,15 @@ ao lado do destino e removidos no final. Não use `/tmp` como saída se ele for 
 
 ```bash
 # usa a chave, a edição e o usuário definidos em config.env
-./win11-iso-builder.sh ~/Downloads/Windows11_Client_x64_pt-pt_26300_9457.iso
+./win11-iso-builder.sh ~/Downloads/Windows11_Client_x64_pt-br_26300_9457.iso
+./win11-iso-builder.sh ~/Downloads/Windows11_Client_x64_en-us_26300_9457.iso
 ```
 
 Ou tudo pela linha de comando (as opções têm precedência sobre o `config.env`):
 
 ```bash
 ./win11-iso-builder.sh -k XXXXX-XXXXX-XXXXX-XXXXX-XXXXX -u Paulo \
-    ~/Downloads/Windows11_Client_x64_en-us_*.iso ~/Downloads/Windows11_Client_x64_pt-pt_*.iso
+    ~/Downloads/Windows11_Client_x64_en-us_*.iso ~/Downloads/Windows11_Client_x64_pt-br_26300_9457.iso
 ```
 
 | Opção | Descrição |
@@ -73,7 +74,7 @@ no `PATH` nem na pasta padrão do ADK, ele **oferece instalar só o Deployment T
 conferindo a assinatura digital antes de executá-lo. Com `-y` instala sem perguntar.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\win11-iso-builder.ps1 $HOME\Downloads\Windows11_Client_x64_pt-pt_26300_9457.iso
+powershell -ExecutionPolicy Bypass -File .\win11-iso-builder.ps1 $HOME\Downloads\Windows11_Client_x64_pt-br_26300_9457.iso
 
 # opções equivalentes às do script bash (-k, -e, -u, -p, -o, -c), aceita curingas;
 # -y instala o Windows ADK sem perguntar, se faltar
